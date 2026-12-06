@@ -336,7 +336,7 @@ static bool G_CheckSaveGameWads (const char *gamegrp, const char *mapgrp, bool p
 //
 //=============================================================================
 
-int G_ValidateSavegame(FileReader &fr, FString *savetitle, bool formenu)
+int G_ValidateSavegame(FileReader &fr, FString *savetitle, bool formenu, FString *creationtime)
 {
 	auto data = fr.Read();
 	FSerializer arc;
@@ -346,7 +346,7 @@ int G_ValidateSavegame(FileReader &fr, FString *savetitle, bool formenu)
 	}
 
 	int savever;
-	FString engine, gamegrp, mapgrp, title, filename, label;
+	FString engine, gamegrp, mapgrp, title, filename, label, created;
 
 	arc("Save Version", savever)
 		("Engine", engine)
@@ -354,11 +354,14 @@ int G_ValidateSavegame(FileReader &fr, FString *savetitle, bool formenu)
 		("Map Resource", mapgrp)
 		("Title", title)
 		("Map Label", label)
-		("Map File", filename);
+		("Map File", filename)
+		("Creation Time", created);
 
 	auto savesig = gi->GetSaveSig();
 
 	if (savetitle) *savetitle = title;
+	// The menu sorts by this string when save_sort_order is 1; it is ISO formatted ("%F %T"), so it sorts correctly as text.
+	if (creationtime) *creationtime = created;
 	if (engine.Compare(savesig.savesig) != 0 || savever > savesig.currentsavever)
 	{
 		// different engine or newer version:

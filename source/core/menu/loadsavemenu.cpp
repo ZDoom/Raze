@@ -79,8 +79,8 @@ void FSavegameManager::ReadSaveStrings()
 						continue;
 					}
 					auto fr = savegame->GetEntryReader(info, true);
-					FString title;
-					int check = G_ValidateSavegame(fr, &title, true);
+					FString title, creationTime;
+					int check = G_ValidateSavegame(fr, &title, true, &creationTime);
 					fr.Close();
 					delete savegame;
 					if (check != 0)
@@ -90,6 +90,7 @@ void FSavegameManager::ReadSaveStrings()
 						node->bOldVersion = check == -1;
 						node->bMissingWads = check == -2;
 						node->SaveTitle = title;
+						node->CreationTime = creationTime;
 						InsertSaveNode(node);
 					}
 				}

@@ -9,7 +9,7 @@
 // Savegame utilities
 extern int SaveVersion;
 
-int G_ValidateSavegame(FileReader &fr, FString *savetitle, bool formenu);
+int G_ValidateSavegame(FileReader &fr, FString *savetitle, bool formenu, FString *creationtime = nullptr);
 
 void G_LoadGame(const char* filename, bool hidecon = false);
 void G_SaveGame(const char* fn, const char* desc);
